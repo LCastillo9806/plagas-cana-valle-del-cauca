@@ -1,0 +1,95 @@
+# Manual técnico
+
+## Requisitos
+
+R 4.1 o posterior y Python 3.10 o posterior.
+
+```r
+install.packages(c("mgcv", "data.table", "glmmTMB", "spatstat.geom", "spatstat.explore",
+                   "spdep", "sf", "ggplot2", "patchwork", "ggspatial"))
+```
+
+```
+pip install pandas numpy scipy scikit-learn python-calamine earthengine-api
+```
+
+## Ejecución
+
+```
+python ejecutar_todo.py
+```
+
+Tarda unos quince minutos. Usa hasta ocho procesos en paralelo. Si `Rscript` no está en el PATH, indique su ruta en la variable de entorno `RSCRIPT`.
+
+**El análisis completo necesita los datos originales del ingenio, que no se publican.** La variable `CANA_CRUDO` indica la carpeta donde están. Con lo que hay en el repositorio se pueden repetir `R/05_lluvia.R` y las figuras 1 a 4 y 6 a 9:
+
+```
+Rscript R/08_figuras.R 1 2 3 4 6 7 8 9
+```
+
+Los números son los de los archivos de `figuras/`.
+
+## Datos incluidos
+
+| Archivo | Contenido |
+|---|---|
+| `datos/salivazo_mensual.csv` | Evaluaciones, lotes, positivos y promedios por mes, 2009-2019 |
+| `datos/barrenadores_mensual.csv` | Entrenudos evaluados y dañados por mes, 2007-2014 |
+| `datos/clima_mensual.csv` | CHIRPS, IDEAM, estación de Tuluá y ONI, 2006-2019 |
+| `datos/limites/valle.geojson` | Municipios del Valle del Cauca (GADM 4.1, uso no comercial) |
+
+`python/01_preparar.py` cambia el nombre de cada lote por un código al azar y las coordenadas por distancias en kilómetros al centro de la zona. La tabla de equivalencias queda en `privado/`, que no se sube.
+
+## Pasos
+
+| Script | Qué hace | Resultados |
+|---|---|---|
+| `python/01_preparar.py` | Depura, deduce el esfuerzo y anonimiza | `depuracion.csv` |
+| `python/02_clima.py` | Descarga y une las series de clima | `datos/clima_mensual.csv` |
+| `R/01_temporal.R` | Tendencia, edad, corte y variedad | `salivazo_*.csv` |
+| `R/02_clima.R` | 84 asociaciones con el clima, con rezagos | `salivazo_clima.csv` |
+| `R/03_espacial.R` | Ripley, Moran, correlograma y persistencia | `ripley.csv`, `moran_anual.csv`, `correlograma.csv`, `persistencia.csv` |
+| `R/04_barrenadores.R` | Daño por *Diatraea* y *Blastobasis* | `barrenadores_*.csv` |
+| `R/05_lluvia.R` | CHIRPS frente al pluviómetro | `lluvia_validacion.csv` |
+| `R/06_espacio_tiempo.R` | Prueba de Knox | `knox.csv`, `knox_ingenuo.csv` |
+| `R/07_suelo.R` | Efectos del suelo y falsos positivos | `suelo_*.csv` |
+| `python/03_prediccion.py` | Predicción a 30 días | `prediccion.csv`, `prediccion_anual.csv` |
+| `R/08_figuras.R` | Figuras | `figuras/` |
+| `gee/clima_gee.py` | Opcional: CHIRPS, ERA5-Land y NDVI desde Google Earth Engine | `datos/clima_gee.csv` |
+
+## Google Earth Engine
+
+El script de `gee/` **no se ha ejecutado** y ningún resultado depende de él. La lluvia CHIRPS del artículo se descargó del servidor del IRI (Universidad de Columbia). Para usarlo hace falta una cuenta y un proyecto:
+
+```
+earthengine authenticate
+python gee/clima_gee.py ID_DEL_PROYECTO
+```
+
+## Decisiones
+
+- **Tweedie.** Las densidades son promedios con muchos ceros, no conteos enteros. Un modelo de Poisson no corresponde.
+- **Lote como efecto aleatorio.** Cada lote tiene una mediana de 16 evaluaciones y un solo análisis de suelo.
+- **Esfuerzo deducido.** Un promedio de 13,4286 tallos solo es posible con 7 puntos o un múltiplo. El número se acepta únicamente si los tallos lo revelan, para que no dependa de la plaga.
+- **Referencia del Knox.** La presencia se reparte dentro de cada mes. Así se respeta qué lotes se visitaron y cuándo.
+- **AUC dentro del mes.** El AUC global premia saber que 2018 fue peor que 2013. Dentro del mes solo cuenta ordenar bien los lotes.
+- **Mes en el modelo de clima.** El clima es igual para toda la zona, así que cada mes aporta un dato, no cientos.
+
+## Comprobaciones
+
+- Los títulos de las figuras 2 a 4 y 6 a 9 se comprueban con `stopifnot` antes de dibujar.
+- El análisis se ejecutó dos veces y las tablas coincidieron.
+- Las referencias con DOI se verificaron en Crossref.
+- El valor -999 del IDEAM (julio de 2013) se trata como dato faltante.
+
+## Cambios respecto al trabajo original
+
+| Original (2022) | Ahora |
+|---|---|
+| «Adultos» y «larvas» de *Diatraea* | Son dos especies: *Diatraea* spp. y *Blastobasis graminea*, según la hoja de campo |
+| Radio de dispersión de 7,8 km con la K de Ripley | La curva es la de los lotes; la semejanza real se concentra en el primer kilómetro |
+| Knox sin controlar el muestreo | Permutación dentro de cada mes |
+| Efectos del suelo con cada evaluación como dato | Lote como unidad y tasa de falsos positivos medida |
+| Relación visual con el clima | 84 pruebas con rezagos y corrección |
+| Un archivo de lluvia CHIRPS con coordenadas de Nepal | Lluvia descargada para la zona y comparada con el pluviómetro |
+| Sin prueba de predicción | Validación en años posteriores frente a reglas simples |
