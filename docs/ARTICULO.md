@@ -8,13 +8,13 @@ Facultad de Ciencias Agrarias, Universidad Nacional de Colombia
 
 ## Resumen
 
-El salivazo *Aeneolamia varia* se detectó en el valle del río Cauca en 2007 y hoy es una de las principales plagas de la caña en Colombia. Se analizaron 12.809 evaluaciones de salivazo en 719 lotes (2009-2019) y 2.166 evaluaciones de barrenadores en 836 lotes (2007-2014), en cerca de 5.800 ha de cuatro municipios. Se usaron modelos aditivos con efectos de lote, estadística espacial con permutaciones que respetan el muestreo y predicción probada en años posteriores. La densidad de salivazo en 2017-2018 fue entre 6 y 17 veces la de 2010-2016, según la medida y la corrección por esfuerzo. Los lotes se parecieron entre sí hasta unos 3 km en adultos, con la mayor semejanza por debajo de 0,5 km. La función K de Ripley no distinguió los lotes con salivas de los demás, de modo que no mide dispersión del insecto en estos datos. El daño por *Diatraea* se cuadruplicó desde 2012 (razón 4,1; IC 95 %: 3,9-4,3), mientras que el de *Blastobasis graminea* aumentó 16 %. Ninguna asociación con el clima ni con el suelo resistió la corrección por comparaciones múltiples. Tratar cada evaluación como independiente produjo 63 % de falsos positivos en las variables de suelo. Los modelos predictivos distinguieron los lotes infestados dentro de un mismo mes con un AUC de 0,73 a 0,76. El monitoreo del propio lote y de sus vecinos es la información más útil para decidir dónde revisar primero.
+El salivazo *Aeneolamia varia* se detectó en el valle del río Cauca en 2007 y hoy es una de las principales plagas de la caña en Colombia. Se analizaron 12.809 evaluaciones de salivazo en 719 lotes (2009-2019) y 2.166 evaluaciones de barrenadores en 836 lotes (2007-2014), en cerca de 5.800 ha de cuatro municipios. Se usaron modelos aditivos con efectos de lote, estadística espacial con permutaciones que respetan el muestreo y predicción probada en años posteriores. La densidad de salivazo en 2017-2018 fue entre 6 y 17 veces la de 2010-2016, según la medida y la corrección por esfuerzo. Los lotes se parecieron entre sí hasta unos 3 km en adultos, con la mayor semejanza por debajo de 0,5 km. La función K de Ripley no distinguió los lotes con salivas de los demás, de modo que no mide dispersión del insecto en estos datos. El daño por *Diatraea* se cuadruplicó desde 2012 (razón 4,1; IC 95 %: 3,9-4,3), mientras que el de *Blastobasis graminea* aumentó 16 %. Ninguna asociación con el clima ni con el suelo resistió la corrección por comparaciones múltiples, y el NDVI de Landsat no se relacionó de forma concluyente con la plaga ni mejoró la predicción. Tratar cada evaluación como independiente produjo 63 % de falsos positivos en las variables de suelo. Los modelos predictivos distinguieron los lotes infestados dentro de un mismo mes con un AUC de 0,73 a 0,76. El monitoreo del propio lote y de sus vecinos es la información más útil para decidir dónde revisar primero.
 
 **Palabras clave:** *Aeneolamia varia*, *Diatraea*, *Blastobasis graminea*, caña de azúcar, análisis espacial, seudorreplicación, predicción.
 
 ## Abstract
 
-The spittlebug *Aeneolamia varia* was detected in the Cauca River Valley in 2007 and is now a major sugarcane pest in Colombia. We analysed 12,809 spittlebug surveys in 719 fields (2009-2019) and 2,166 stem borer surveys in 836 fields (2007-2014), covering about 5,800 ha in four municipalities. We used additive models with field effects, spatial statistics with permutations that respect the sampling scheme, and forecasts tested on later years. Spittlebug density in 2017-2018 was 6 to 17 times that of 2010-2016, depending on the measure and the effort correction. Fields resembled each other up to about 3 km for adults, most strongly below 0.5 km. Ripley's K did not separate fields with nymphs from the rest, so it does not measure insect dispersal in these data. *Diatraea* damage rose fourfold from 2012 (ratio 4.1; 95% CI: 3.9-4.3), whereas *Blastobasis graminea* damage rose 16%. No association with climate or soil survived multiple-testing correction. Treating surveys as independent gave 63% false positives for soil variables. Forecasts ranked infested fields within the same month with an AUC of 0.73 to 0.76. Previous surveys of the field and its neighbours are the most useful information for deciding where to scout first.
+The spittlebug *Aeneolamia varia* was detected in the Cauca River Valley in 2007 and is now a major sugarcane pest in Colombia. We analysed 12,809 spittlebug surveys in 719 fields (2009-2019) and 2,166 stem borer surveys in 836 fields (2007-2014), covering about 5,800 ha in four municipalities. We used additive models with field effects, spatial statistics with permutations that respect the sampling scheme, and forecasts tested on later years. Spittlebug density in 2017-2018 was 6 to 17 times that of 2010-2016, depending on the measure and the effort correction. Fields resembled each other up to about 3 km for adults, most strongly below 0.5 km. Ripley's K did not separate fields with nymphs from the rest, so it does not measure insect dispersal in these data. *Diatraea* damage rose fourfold from 2012 (ratio 4.1; 95% CI: 3.9-4.3), whereas *Blastobasis graminea* damage rose 16%. No association with climate or soil survived multiple-testing correction, and Landsat NDVI was neither conclusively related to the pest nor useful for forecasting. Treating surveys as independent gave 63% false positives for soil variables. Forecasts ranked infested fields within the same month with an AUC of 0.73 to 0.76. Previous surveys of the field and its neighbours are the most useful information for deciding where to scout first.
 
 **Keywords:** *Aeneolamia varia*, *Diatraea*, *Blastobasis graminea*, sugarcane, spatial analysis, pseudoreplication, forecasting.
 
@@ -76,6 +76,12 @@ Para el suelo se compararon tres modelos: cada evaluación como dato independien
 Se predijeron dos eventos: adultos en 0,2 por tallo o más, un umbral de manejo usado en Colombia (Universidad de los Andes, s. f.), y presencia de salivas. Los modelos solo recibieron información con 30 días o más de antigüedad: última evaluación e historia del lote, vecinos a menos de 1 km, nivel de la zona, edad, corte, variedad, mes y clima. Se entrenó con el pasado y se probó en cada año de 2013 a 2019 (Roberts et al., 2017). Se compararon regresión logística, bosque aleatorio (Breiman, 2001) y árboles potenciados con tres reglas simples.
 
 El área bajo la curva (AUC) se calculó de dos formas: con todos los meses juntos y entre lotes de un mismo mes. La segunda responde la pregunta práctica de qué lotes visitar primero.
+
+### 2.6 Imágenes satelitales
+
+Con Google Earth Engine (Gorelick et al., 2017) se calcularon compuestos mensuales de Landsat 5, 7 y 8 a 30 m, sin nubes ni sombras, de julio de 2009 a septiembre de 2019. A cada lote se le asignó el promedio en 75 m alrededor de su posición de dos índices: NDVI, que mide verdor, y NDMI, que mide agua en la hoja. Ambos se expresaron como diferencia con la mediana de la zona en ese mes. De ERA5-Land se tomó la humedad superficial del suelo.
+
+La relación con el salivazo se evaluó desde tres meses antes hasta tres después de cada evaluación, dentro del mismo ciclo del cultivo. Para comprobar esos resultados, se descontó el efecto de la edad, el corte, la variedad y el mes, y la serie completa de cada lote se asignó a otro lote al azar (100 veces). También se midió si los dos índices, con 30 días o más de antigüedad, mejoran la predicción.
 
 ## 3. Resultados
 
@@ -199,6 +205,18 @@ SADIE detectó agrupación de adultos en los diez años, con Ia de 1,54 a 2,96 (
 
 *Figura 15. Manchas y claros de los barrenadores según SADIE.*
 
+### 3.7 El satélite no delata el salivazo de forma concluyente
+
+El NDVI de los lotes siguió el crecimiento de la caña: 0,46 en el primer mes y 0,75 hacia los seis o siete (figura 16a). Las posiciones y las imágenes, por tanto, corresponden.
+
+En el modelo con efecto de lote, los lotes con más adultos tenían menos NDVI y NDMI en el mismo mes, con p menor de 0,001. La comprobación no lo sostiene. Con las series cambiadas entre lotes, el modelo declaró efectos en 34 % (NDVI) y 41 % (NDMI) de las repeticiones, y el resultado real quedó dentro del rango del azar (p por permutación de 0,24 y 0,19; figura 16b).
+
+![Figura 16](../figuras/fig16_satelite.png)
+
+*Figura 16. NDVI según la edad del cultivo y relación de los índices con los adultos.*
+
+Agregar los índices tampoco mejoró la predicción: el AUC dentro del mes cambió entre -0,004 y +0,002. La humedad del suelo de ERA5-Land no se asoció con la plaga en ningún rezago. Ese producto casi no varió en la zona ni siguió la lluvia (r = 0,06), así que no es una buena medida de la humedad de los lotes.
+
 ## 4. Discusión
 
 **El aumento del salivazo es real y su causa sigue abierta.** El muestreo se intensificó, pero no explica el cambio. Coincide con el incremento reciente que Ramírez-Gil et al. (2023) señalan para el suroccidente del país. La mayor infestación de CC 01-1940 es una asociación observacional: la variedad no se asignó al azar y puede diferir en manejo, suelo o fecha de siembra. Un trabajo previo con estos datos relacionó el pico de 2017 con el fin de El Niño de 2015-2016. La serie contiene un solo episodio de esa magnitud, y con uno solo no se puede separar el efecto del clima de la expansión de una plaga recién llegada. La biología de la especie deja abierta la posibilidad: sus huevos pueden entrar en diapausa y resistir la sequía, y la población crece con rapidez al inicio de las lluvias (Morales, 1993).
@@ -208,6 +226,8 @@ SADIE detectó agrupación de adultos en los diez años, con Ia de 1,54 a 2,96 (
 **El cambio en *Diatraea* coincide con lo descrito para el valle.** *D. tabernella* se registró por primera vez en la región en esos años (Vargas et al., 2013), y Aya et al. (2019) relacionaron el brote regional de especies nuevas con la resistencia de estas a dos parasitoides. En estos datos, sin embargo, *D. tabernella* fue 2 % de las larvas identificadas, y no hay identificaciones anteriores a 2013. El aumento local no puede atribuirse a un cambio de especies. La asociación entre *Diatraea* y *Blastobasis* es compatible con que una aproveche las galerías de la otra, pero también con tallos o lotes más susceptibles a ambas.
 
 **La unidad de análisis cambia las conclusiones.** Cada lote tiene un solo análisis de suelo y una mediana de 16 evaluaciones. Contarlas como independientes multiplica los datos sin agregar información sobre el suelo. El resultado no descarta que el fósforo, el cobre o el hierro influyan; indica que estos datos no bastan para afirmarlo.
+
+**El satélite no reemplaza el muestreo a esta escala.** Ramírez-Gil et al. (2023) detectaron el daño con Sentinel-2, a 10 m y cada cinco días, en una sola variedad. Aquí se usaron promedios mensuales a 30 m en lotes de distinta variedad y edad. Un efecto real puede quedar oculto. El resultado muestra además que un efecto aleatorio de lote no basta cuando la variable cambia lentamente en el tiempo: hace falta comprobar los falsos positivos.
 
 **Para el monitoreo**, la última evaluación del lote ya ordena los lotes casi tan bien como un modelo sencillo. Agregar historia, vecinos, edad y variedad mejora el AUC dentro del mes de 0,67 a 0,73 en adultos y de 0,66 a 0,76 en salivas. Eso alcanza para priorizar visitas y no para reemplazarlas. Los modelos tampoco anticipan la magnitud de un brote sin precedentes.
 
@@ -219,13 +239,14 @@ SADIE detectó agrupación de adultos en los diez años, con Ia de 1,54 a 2,96 (
 - La estacionalidad se separa mal de la tendencia. Los intervalos por mes son amplios y no se interpretan.
 - La serie de barrenadores termina en mayo de 2014. Ese año tiene solo 66 evaluaciones.
 - La estación climática representa toda la zona. No capta diferencias entre lotes.
+- El NDVI de cada lote se tomó en 75 m alrededor de su punto central, porque no se dispone de los límites. En lotes pequeños puede incluir vecinos.
 
 ## 6. Conclusiones
 
 1. El salivazo fue entre 6 y 17 veces más abundante en 2017-2018 que en 2010-2016, y se extendió a casi toda la zona.
 2. La infestación se parece entre lotes separados por menos de 1 km. A partir de 3 km no hay semejanza.
 3. El daño por *Diatraea* se cuadruplicó desde 2012. El de *Blastobasis graminea* aumentó 16 %, y conviene informarlas por separado.
-4. No hay evidencia firme de efectos del clima ni del suelo. Los del suelo dependían de contar varias veces el mismo lote.
+4. No hay evidencia firme de efectos del clima ni del suelo. Los del suelo dependían de contar varias veces el mismo lote. El NDVI mensual a 30 m tampoco permitió detectar la plaga.
 5. La historia del lote y la de sus vecinos permiten priorizar visitas con 30 días de anticipación, con una precisión moderada.
 
 ## Datos y código
@@ -246,6 +267,7 @@ El trabajo partió del proyecto «Integración interinstitucional para la búsqu
 - Cuarán, V., Castro Valderrama, U., Bustillo Pardey, A., Mesa Cobo, N., Ramírez Sánchez, G., Moreno Gil, C. y Gómez Laverde, L. (2012). Method to evaluate spittlebug (Hemiptera: Cercopidae) damage on sugar cane *Saccharum* spp. *Revista Colombiana de Entomología*, 38(2), 171-176. https://doi.org/10.25100/socolen.v38i2.8986
 - Evans, D. (1972). The spatial distribution and sampling of *Aeneolamia varia saccharina* and *A. postica jugata* (Homoptera: Cercopidae). *Entomologia Experimentalis et Applicata*, 15(3), 305-318. https://doi.org/10.1111/j.1570-7458.1972.tb00214.x
 - Funk, C. et al. (2015). The climate hazards infrared precipitation with stations: a new environmental record for monitoring extremes. *Scientific Data*, 2, 150066. https://doi.org/10.1038/sdata.2015.66
+- Gorelick, N. et al. (2017). Google Earth Engine: Planetary-scale geospatial analysis for everyone. *Remote Sensing of Environment*, 202, 18-27. https://doi.org/10.1016/j.rse.2017.06.031
 - Hurlbert, S. (1984). Pseudoreplication and the design of ecological field experiments. *Ecological Monographs*, 54(2), 187-211. https://doi.org/10.2307/1942661
 - Knox, E. y Bartlett, M. (1964). The detection of space-time interactions. *Applied Statistics*, 13(1), 25-30. https://doi.org/10.2307/2985220
 - Morales, J. (1993). Egg diapause and pest management of *Aeneolamia varia* (Homoptera: Cercopidae) in Venezuela. *Environmental Entomology*, 22(5), 1092-1095. https://doi.org/10.1093/ee/22.5.1092

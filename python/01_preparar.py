@@ -46,6 +46,7 @@ pos = d.groupby("suerte")[["lon", "lat"]].median(); x0, y0 = pos.lon.mean(), pos
 pos["x_km"] = (pos.lon - x0) * 111.32 * np.cos(np.radians(y0)); pos["y_km"] = (pos.lat - y0) * 110.57
 lot = sorted(set(d.suerte) | set(b.suerte)); cod = dict(zip(lot, [f"L{i:04d}" for i in rng.permutation(len(lot)) + 1]))
 for t in (d, b): t["x_km"] = t.suerte.map(pos.x_km); t["y_km"] = t.suerte.map(pos.y_km); t["lote"] = t.suerte.map(cod)
+pos.assign(lote=pos.index.map(cod)).to_csv("privado/posiciones.csv", index=False)      # para cruzar con imágenes, no se publica
 pd.DataFrame({"suerte": lot, "lote": [cod[s] for s in lot]}).to_csv("privado/clave_lotes.csv", index=False)
 d.drop(columns=["suerte", "lon", "lat"]).sort_values(["lote", "fecha"]).to_csv("privado/salivazo.csv", index=False); b.drop(columns="suerte").sort_values(["lote", "fecha"]).to_csv("privado/barrenadores.csv", index=False)
 # ---------- Agregados publicables ----------
