@@ -1,6 +1,6 @@
 # Dinámica espacial y temporal del salivazo (*Aeneolamia varia*) y de los barrenadores del tallo en caña de azúcar, Valle del Cauca, Colombia (2007-2019)
 
-**Sergio Andrés Hernández Duarte · Luis Alberto Castillo Sanabria**
+**Luis Alberto Castillo Sanabria · Sergio Andrés Hernández Duarte**
 
 Facultad de Ciencias Agrarias, Universidad Nacional de Colombia
 
@@ -57,11 +57,13 @@ Los entrenudos dañados se analizaron con un modelo beta-binomial con efectos de
 
 ### 2.3 Análisis espacial
 
-Se calcularon tres medidas:
+Se calcularon cinco medidas:
 
 - **K de Ripley** (Ripley, 1976; Baddeley y Turner, 2005) de los lotes con salivas, comparada con 199 repartos al azar de la etiqueta «con salivas» entre todos los lotes.
 - **I de Moran** anual (Moran, 1950) y un correlograma por distancia, sobre los residuos promedio de cada lote después de descontar fecha, mes, edad, corte y variedad.
 - **Prueba de Knox** (Knox y Bartlett, 1964) para pares de evaluaciones positivas cercanas en espacio y tiempo. La referencia fue repartir la presencia entre los lotes evaluados en el mismo mes, 199 veces.
+- **SADIE** (Perry, 1995; Perry et al., 1999) por año, con el promedio de cada lote y 199 permutaciones. El índice Ia supera 1 cuando hay agrupación. Los lotes con índice local de 1,5 o más forman manchas; los de -1,5 o menos, claros. Los 36 valores de p se corrigieron en conjunto. A diferencia del correlograma, usa los promedios sin ajustar por mes ni edad.
+- **Densidad kernel** gaussiana por año y por mes. La densidad de la plaga se dividió por la de los lotes evaluados, para que el mapa no muestre simplemente dónde hay más lotes. El ancho de banda, 1,25 km, se eligió por validación cruzada.
 
 ### 2.4 Clima y suelo
 
@@ -165,11 +167,43 @@ Con todos los meses juntos, los modelos parecen muy buenos, con AUC de hasta 0,8
 
 El brote de 2017 se subestimó. Ese año 55 % de las evaluaciones superó el umbral de adultos; la logística simple anticipó 44 % y los árboles potenciados, 26 %.
 
+### 3.6 Mapas anuales y dinámica mensual
+
+El kernel muestra densidades de adultos bajas hasta 2016 y altas en casi toda la zona desde 2017 (figura 10). Las salivas tuvieron focos aislados en 2010 y 2011 y se extendieron en 2017 (figura 11). *Diatraea* aumentó en toda el área desde 2012 (figura 12). El [mapa dinámico](https://lcastillo9806.github.io/plagas-cana-valle-del-cauca/) permite recorrer la serie mes a mes.
+
+![Figura 10](../figuras/fig10_kernel_adultos.png)
+
+*Figura 10. Densidad kernel de adultos de salivazo.*
+
+![Figura 11](../figuras/fig11_kernel_salivas.png)
+
+*Figura 11. Densidad kernel de salivas.*
+
+![Figura 12](../figuras/fig12_kernel_barrenadores.png)
+
+*Figura 12. Densidad kernel del daño por barrenadores.*
+
+Estos mapas describen tendencias generales de la zona. Con el ancho elegido, los lotes vecinos explican 7 % de la variación entre lotes de un mismo año en adultos y 1 a 3 % en las demás variables.
+
+SADIE detectó agrupación de adultos en los diez años, con Ia de 1,54 a 2,96 (figura 13). En salivas fue significativa solo en 2012, 2014 y 2019 (figura 14). En *Diatraea* lo fue desde 2012, el mismo año de su aumento, y en *Blastobasis* en 2007 y de 2012 a 2014 (figura 15).
+
+![Figura 13](../figuras/fig13_sadie_adultos.png)
+
+*Figura 13. Manchas y claros de adultos según SADIE.*
+
+![Figura 14](../figuras/fig14_sadie_salivas.png)
+
+*Figura 14. Manchas y claros de salivas según SADIE.*
+
+![Figura 15](../figuras/fig15_sadie_barrenadores.png)
+
+*Figura 15. Manchas y claros de los barrenadores según SADIE.*
+
 ## 4. Discusión
 
 **El aumento del salivazo es real y su causa sigue abierta.** El muestreo se intensificó, pero no explica el cambio. Coincide con el incremento reciente que Ramírez-Gil et al. (2023) señalan para el suroccidente del país. La mayor infestación de CC 01-1940 es una asociación observacional: la variedad no se asignó al azar y puede diferir en manejo, suelo o fecha de siembra. Un trabajo previo con estos datos relacionó el pico de 2017 con el fin de El Niño de 2015-2016. La serie contiene un solo episodio de esa magnitud, y con uno solo no se puede separar el efecto del clima de la expansión de una plaga recién llegada. La biología de la especie deja abierta la posibilidad: sus huevos pueden entrar en diapausa y resistir la sequía, y la población crece con rapidez al inicio de las lluvias (Morales, 1993).
 
-**La escala útil de manejo es corta.** La semejanza entre lotes se concentra en el primer kilómetro. El radio de 7,8 km propuesto en aquel trabajo previo como distancia de dispersión provenía de la K de Ripley, que aquí describe la distribución de los lotes. La semejanza a corta distancia tampoco demuestra que el insecto se mueva de un lote a otro. Los lotes contiguos comparten manejo, variedad y suelo.
+**La escala útil de manejo es corta.** La semejanza entre lotes se concentra en el primer kilómetro. El radio de 7,8 km propuesto en aquel trabajo previo como distancia de dispersión provenía de la K de Ripley, que aquí describe la distribución de los lotes. La semejanza a corta distancia tampoco demuestra que el insecto se mueva de un lote a otro. Los lotes contiguos comparten manejo, variedad y suelo. SADIE y Moran coinciden en que la agrupación de adultos es constante y la de salivas, débil e irregular.
 
 **El cambio en *Diatraea* coincide con lo descrito para el valle.** *D. tabernella* se registró por primera vez en la región en esos años (Vargas et al., 2013), y Aya et al. (2019) relacionaron el brote regional de especies nuevas con la resistencia de estas a dos parasitoides. En estos datos, sin embargo, *D. tabernella* fue 2 % de las larvas identificadas, y no hay identificaciones anteriores a 2013. El aumento local no puede atribuirse a un cambio de especies. La asociación entre *Diatraea* y *Blastobasis* es compatible con que una aproveche las galerías de la otra, pero también con tallos o lotes más susceptibles a ambas.
 
@@ -196,7 +230,7 @@ El brote de 2017 se subestimó. Ese año 55 % de las evaluaciones superó el umb
 
 ## Datos y código
 
-El código está en este repositorio. Los datos por lote pertenecen al ingenio y no se publican; se incluyen agregados mensuales sin ubicación ni nombres.
+El código está en este repositorio. Los datos por lote pertenecen al ingenio y no se publican; se incluyen agregados y mapas con posición relativa, sin coordenadas ni nombres.
 
 ## Agradecimientos
 
@@ -216,6 +250,8 @@ El trabajo partió del proyecto «Integración interinstitucional para la búsqu
 - Knox, E. y Bartlett, M. (1964). The detection of space-time interactions. *Applied Statistics*, 13(1), 25-30. https://doi.org/10.2307/2985220
 - Morales, J. (1993). Egg diapause and pest management of *Aeneolamia varia* (Homoptera: Cercopidae) in Venezuela. *Environmental Entomology*, 22(5), 1092-1095. https://doi.org/10.1093/ee/22.5.1092
 - Moran, P. (1950). Notes on continuous stochastic phenomena. *Biometrika*, 37(1/2), 17-23. https://doi.org/10.2307/2332142
+- Perry, J. (1995). Spatial analysis by distance indices. *Journal of Animal Ecology*, 64(3), 303-314. https://doi.org/10.2307/5892
+- Perry, J., Winder, L., Holland, J. y Alston, R. (1999). Red-blue plots for detecting clusters in count data. *Ecology Letters*, 2(2), 106-113. https://doi.org/10.1046/j.1461-0248.1999.22057.x
 - Ramírez-Gil, J., León-Rueda, W., Castro-Franco, M. y Vargas, G. (2023). Population dynamics and estimation of damage of the spittlebug *Aeneolamia varia* on sugarcane in Colombia by using remote sensing and machine learning tools. *Sugar Tech*, 25(5), 1115-1133. https://doi.org/10.1007/s12355-023-01247-2
 - Ripley, B. (1976). The second-order analysis of stationary point processes. *Journal of Applied Probability*, 13(2), 255-266. https://doi.org/10.1017/S0021900200094328
 - Roberts, D. et al. (2017). Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure. *Ecography*, 40(8), 913-929. https://doi.org/10.1111/ecog.02881
