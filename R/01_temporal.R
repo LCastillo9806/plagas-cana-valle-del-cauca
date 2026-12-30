@@ -1,0 +1,19 @@
+# Salivazo: tendencia, estacionalidad y manejo, corrigiendo por lote y por esfuerzo de muestreo.
+source("R/00_config.R"); d <- salivazo()[!is.na(edad) & !is.na(corte) & !is.na(x_km)]; d[, `:=`(corte = pmin(corte, 15), edad = pmin(edad, 14), ymf = factor(ym))]
+f <- "s(t, k = 40) + s(mes, bs = 'cc', k = 8) + s(edad, k = 8) + s(corte, k = 6) + variedad + s(x_km, y_km, k = 60) + s(lote, bs = 're')"
+aj <- list(adultos = bam(as.formula(paste("adultos ~", f)), tw(), d, discrete = TRUE, nthreads = NUC, knots = list(mes = c(.5, 12.5))), salivas = bam(as.formula(paste("salivas ~", f)), tw(), d, discrete = TRUE, nthreads = NUC, knots = list(mes = c(.5, 12.5))))
+# tendencia y curvas con el resto fijo
+ref <- data.frame(t = 2015, mes = 6, edad = 4.5, corte = 3, variedad = "CC 85-92", x_km = 0, y_km = 0, lote = d$lote[1]); cur <- function(m, v, x) { n <- ref[rep(1, length(x)), ]; n[[v]] <- x; X <- predict(m, n, type = "lpmatrix", exclude = "s(lote)"); if (v != "t") X <- sweep(X, 2, colMeans(X)); e <- drop(X %*% coef(m)); s <- sqrt(rowSums((X %*% vcov(m)) * X)); data.frame(x = x, y = exp(e), inf = exp(e - 1.96 * s), sup = exp(e + 1.96 * s)) }
+G <- list(t = seq(2009.8, 2019.5, .1), mes = seq(1, 12, .25), edad = seq(.5, 14, .25), corte = 0:15)
+cu <- rbindlist(lapply(names(aj), \(e) rbindlist(lapply(names(G), \(v) data.table(estado = e, variable = v, cur(aj[[e]], v, G[[v]])))))); escribir(cu, "salivazo_curvas.csv")
+# aumento 2017-2018 frente a 2010-2016 con intervalo
+raz <- function(m) { n1 <- ref[rep(1, 24), ]; n1$t <- seq(2017, 2018.96, length = 24); n0 <- ref[rep(1, 84), ]; n0$t <- seq(2010, 2016.96, length = 84); B <- rmvn(4000, coef(m), vcov(m)); q <- rowMeans(exp(B %*% t(predict(m, n1, type = "lpmatrix", exclude = "s(lote)")))) / rowMeans(exp(B %*% t(predict(m, n0, type = "lpmatrix", exclude = "s(lote)")))); c(razon = median(q), inf = quantile(q, .025, names = FALSE), sup = quantile(q, .975, names = FALSE)) }
+R <- rbindlist(lapply(names(aj), \(e) data.table(estado = e, modelo = "Tweedie, todas", n = nobs(aj[[e]]), t(raz(aj[[e]])), dev = 100 * summary(aj[[e]], re.test = FALSE)$dev.expl)))
+# sensibilidad: conteos reales con esfuerzo conocido (binomial negativa) y presencia con esfuerzo
+p <- d[!is.na(puntos)]; p[, `:=`(ca = round(adultos * puntos), cs = round(salivas * puntos), lp = log(puntos))]; stopifnot(p[, mean(abs(ca - adultos * puntos) < .01)] > .97); ref$lp <- 0
+for (e in c("ca", "cs")) { m <- bam(as.formula(paste(e, "~ offset(lp) +", f)), nb(), p, discrete = TRUE, nthreads = NUC, knots = list(mes = c(.5, 12.5))); q <- bam(as.formula(paste("I(", e, "> 0) ~ offset(lp) +", f)), binomial("cloglog"), p, discrete = TRUE, nthreads = NUC, knots = list(mes = c(.5, 12.5)))
+  n <- c(ca = "adultos", cs = "salivas")[e]; R <- rbind(R, data.table(estado = n, modelo = "Binomial negativa, esfuerzo conocido", n = nrow(p), t(raz(m)), dev = 100 * summary(m, re.test = FALSE)$dev.expl), data.table(estado = n, modelo = "Presencia, corregida por esfuerzo", n = nrow(p), t(raz(q)), dev = 100 * summary(q, re.test = FALSE)$dev.expl)) }
+escribir(R, "salivazo_aumento.csv"); print(R, digits = 3)
+an <- d[, .(evaluaciones = .N, lotes = uniqueN(lote), pct_salivas = 100 * mean(salivas > 0), pct_adultos = 100 * mean(adultos > 0), salivas_m = mean(salivas), adultos_m = mean(adultos), puntos = median(puntos, na.rm = TRUE)), anio][order(anio)]; escribir(an, "salivazo_anual.csv"); print(an, digits = 2)
+va <- rbindlist(lapply(names(aj), \(e) { s <- summary(aj[[e]], re.test = FALSE)$p.table; s <- s[-1, ]; data.table(estado = e, variedad = sub("variedad", "", rownames(s)), razon = exp(s[, 1]), inf = exp(s[, 1] - 1.96 * s[, 2]), sup = exp(s[, 1] + 1.96 * s[, 2]), p = s[, 4]) })); escribir(va, "salivazo_variedad.csv"); print(va, digits = 2)
+saveRDS(aj, "privado/ajustes_salivazo.rds")

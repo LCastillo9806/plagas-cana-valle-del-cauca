@@ -1,0 +1,8 @@
+# Datos de campo del ingenio: no se publican
+privado/
+datos/chirps/
+_bitacora/
+__pycache__/
+.Rproj.user/
+.Rhistory
+.RData

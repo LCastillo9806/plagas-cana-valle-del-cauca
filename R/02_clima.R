@@ -1,0 +1,8 @@
+# Salivazo y clima: anomalías mensuales con rezagos de 0 a 6 meses.
+source("R/00_config.R"); d <- salivazo()[!is.na(edad) & !is.na(corte)]; d[, `:=`(corte = pmin(corte, 15), edad = pmin(edad, 14), ymf = factor(ym))]
+# --- clima: anomalías mensuales con rezagos de 0 a 6 meses; el mes entra como efecto aleatorio, así cada mes cuenta una vez
+k <- clima(); V <- c("chirps_zona", "lluvia_ideam", "tmed", "tmin", "rad", "oni"); for (v in setdiff(V, "oni")) k[, (v) := get(v) - mean(get(v), na.rm = TRUE), mes]; fila <- match(d$ym, k$periodo); d[, i := fila]
+base <- "s(t, k = 10) + s(mes, bs = 'cc', k = 8) + s(edad, k = 6) + s(corte, k = 5) + variedad + s(ymf, bs = 're') + s(lote, bs = 're')"
+tar <- CJ(estado = c("adultos", "salivas"), v = V, lag = 0:6); cl <- parallel::makeCluster(NUC); invisible(parallel::clusterEvalQ(cl, library(mgcv))); D <- as.data.frame(d); K <- as.data.frame(k); parallel::clusterExport(cl, c("D", "K", "tar", "base"))
+C <- rbindlist(parallel::parLapplyLB(cl, seq_len(nrow(tar)), \(j) { D$z <- as.numeric(scale(K[[tar$v[j]]][1:nrow(K)]))[D$i - tar$lag[j]]; D <- D[!is.na(D$z), ]; m <- bam(as.formula(paste(tar$estado[j], "~ z +", base)), tw(), D, discrete = TRUE, knots = list(mes = c(.5, 12.5))); s <- summary(m, re.test = FALSE)$p.table["z", ]; data.frame(tar[j, ], razon = exp(s[1]), inf = exp(s[1] - 1.96 * s[2]), sup = exp(s[1] + 1.96 * s[2]), p = s[4], meses = length(unique(D$ym))) }, chunk.size = 1)); parallel::stopCluster(cl)
+C[, p_fdr := p.adjust(p, "BH")]; escribir(C, "salivazo_clima.csv"); print(C[order(p)][1:16], digits = 3); cat("significativas sin corregir:", sum(C$p < .05), "con FDR:", sum(C$p_fdr < .05), "de", nrow(C), "\n")
