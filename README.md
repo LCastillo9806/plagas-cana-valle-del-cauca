@@ -13,12 +13,14 @@ Análisis de 12 años de monitoreo de *Aeneolamia varia*, *Diatraea* spp. y *Bla
 3. **Los adultos estuvieron agrupados todos los años** según SADIE (Ia de 1,54 a 2,96); las salivas, solo en tres de diez.
 4. **El daño por *Diatraea* se cuadruplicó desde 2012.** El de *Blastobasis* aumentó 16 %.
 5. **No hay evidencia firme de efectos del clima ni del suelo.** Contar cada visita al lote como dato independiente da 63 % de falsos positivos en el suelo.
-6. **El NDVI de Landsat sigue el crecimiento de la caña, pero no delata la plaga** ni mejora la predicción.
+6. **El satélite no basta para señalar lotes infestados.** En Sentinel-2, más adultos se asocian con algo menos de agua en la hoja (r = -0,09), pero agregar imágenes no mejora la predicción.
 7. **Se pueden priorizar lotes con 30 días de anticipación**, con precisión moderada (AUC de 0,73 a 0,76 entre lotes de un mismo mes).
 
 ![Aumento del salivazo](figuras/fig02_aumento.png)
 
 ![SADIE de adultos](figuras/fig13_sadie_adultos.png)
+
+![Sentinel-2](figuras/fig17_sentinel.png)
 
 ## Documentos
 
@@ -39,7 +41,7 @@ Requiere los datos originales por lote, que pertenecen al ingenio y no se public
 | Carpeta | Contenido |
 |---|---|
 | `R/`, `python/` | Scripts, numerados |
-| `gee/` | Descarga de clima y de NDVI de Landsat desde Google Earth Engine |
+| `gee/` | Descarga de clima, Landsat y Sentinel-2 desde Google Earth Engine |
 | `datos/` | Agregados mensuales y clima |
 | `resultados/` | Tablas en CSV |
 | `figuras/` | Figuras a 300 ppp |

@@ -9,5 +9,5 @@ def corre(f):
     if r.returncode: print(r.stderr[-1500:]); os._exit(1)
 for f in ("python/01_preparar.py", "python/02_clima.py"): corre(f)
 with ThreadPoolExecutor(3) as ex: list(ex.map(corre, ["R/01_temporal.R", "R/04_barrenadores.R", "R/03_espacial.R", "R/05_lluvia.R", "R/06_espacio_tiempo.R"]))
-sat = os.path.isdir("privado/landsat")      # solo si ya se descargaron las imágenes con gee/
-for f in ("R/02_clima.R", "R/07_suelo.R", "python/03_prediccion.py", "R/09_sadie.R", "python/04_kernel.py", *(["R/11_satelite.R", "python/03_prediccion.py --satelite"] if sat else []), "R/08_figuras.R", "R/10_mapas.R", "python/05_animacion.py"): corre(f)
+s2 = os.path.isdir(os.environ.get("CANA_S2", "E:/cana_insumos/sentinel2")); sat = os.path.isdir("privado/landsat")      # solo si ya se descargaron las imágenes con gee/
+for f in ("R/02_clima.R", "R/07_suelo.R", "python/03_prediccion.py", "R/09_sadie.R", "python/04_kernel.py", *(["R/11_satelite.R", "python/03_prediccion.py --satelite"] if sat else []), *(["R/12_sentinel.R", "python/06_sentinel.py"] if s2 else []), "R/08_figuras.R", "R/10_mapas.R", "python/05_animacion.py"): corre(f)
